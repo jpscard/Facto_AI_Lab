@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --accent: #00FF00;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-dim: rgba(255, 255, 255, 0.3);
+  --border: rgba(255, 255, 255, 0.05);
+  --grid-color: rgba(255, 255, 255, 0.05);
+  --gradient-start: #fff;
+  --gradient-end: rgba(255, 255, 255, 0.5);
+}
+
+.light {
+  --background: #fcfcfc;
+  --foreground: #0a0a0a;
+  --accent: #006600;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --text-muted: rgba(0, 0, 0, 0.6);
+  --text-dim: rgba(0, 0, 0, 0.3);
+  --border: rgba(0, 0, 0, 0.05);
+  --grid-color: rgba(0, 0, 0, 0.03);
+  --gradient-start: #0a0a0a;
+  --gradient-end: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+  background: linear-gradient(to bottom right, var(--gradient-start) 30%, var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.grid-bg {
+  background-image: radial-gradient(circle at 2px 2px, var(--grid-color) 1px, transparent 0);
+  background-size: 40px 40px;
+}
